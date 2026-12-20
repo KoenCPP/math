@@ -11,3 +11,6 @@ build/
 .vscode/
 Thumbs.db
 desktop.ini
+
+# Rendered output
+*.bmp

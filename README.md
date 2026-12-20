@@ -20,7 +20,16 @@ sign is chosen to avoid cancellation. Q is accumulated explicitly. Solves the
 least-squares problem min ||Ax - b|| for full-column-rank A; the demo fits a
 line through four points and checks that Q is orthogonal.
 
-Both build with plain CMake, no dependencies:
+## raytracer
+
+A ray tracer in one file: spheres and a plane behind a `std::variant`, one
+point light with Lambert shading and shadow rays, mirror reflections up to a
+fixed depth, and anti-aliasing by averaging random samples per pixel. Rows are
+rendered in parallel with `std::jthread`, each with its own seeded generator so
+the image is identical whatever the thread count. Writes a 24-bit BMP by hand.
+A small test suite runs before rendering.
+
+These three build with plain CMake, no dependencies:
 
 ```sh
 cd lu_decomposition
