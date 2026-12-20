@@ -3,6 +3,30 @@
 Small mathematical simulations and numerical experiments in modern C++, one
 folder per project.
 
+## lu_decomposition
+
+LU factorisation with partial pivoting, PA = LU, on a small row-major
+`Matrix` class. The multipliers are stored in place below the diagonal, the
+permutation as an index vector. Solves Ax = b by forward and backward
+substitution, exposes L, U, P and the determinant, and rejects singular
+matrices with a tolerance relative to the matrix scale, so a well-conditioned
+but tiny matrix is not mistaken for a singular one.
+
+## qr_decomposition
+
+QR factorisation by Householder reflections, A = QR for any m-by-n matrix.
+Each reflector is scaled before its norm is taken to avoid overflow, and its
+sign is chosen to avoid cancellation. Q is accumulated explicitly. Solves the
+least-squares problem min ||Ax - b|| for full-column-rank A; the demo fits a
+line through four points and checks that Q is orthogonal.
+
+Both build with plain CMake, no dependencies:
+
+```sh
+cd lu_decomposition
+cmake -B build && cmake --build build --config Release
+```
+
 ## mmc_queue
 
 A discrete-event simulation of an M/M/c queue: Poisson arrivals, c identical
